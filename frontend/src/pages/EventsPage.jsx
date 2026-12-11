@@ -98,6 +98,15 @@ export default function EventsPage() {
             return (
             <article className="reveal card group flex flex-col overflow-hidden p-0 hover:-translate-y-2 hover:shadow-soft" style={{ animationDelay: `${index * 90}ms` }} key={event._id}>
               <div className={`gradient-flow relative h-44 overflow-hidden bg-gradient-to-br ${theme.from} ${theme.to}`}>
+                {event.imageUrl && (
+                  <img
+                    src={event.imageUrl}
+                    alt={event.name}
+                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent"></div>
                 <div className="float-slow absolute -right-10 -top-10 h-40 w-40 rounded-full border-[30px] border-white/10"></div>
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
                   <span className="text-5xl font-black opacity-90">{theme.icon}</span>

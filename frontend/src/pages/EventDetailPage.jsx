@@ -46,7 +46,11 @@ export default function EventDetailPage() {
     <main className="mx-auto max-w-6xl px-5 py-12">
       <Link to="/" className="mb-6 inline-block font-semibold text-stone-500 hover:text-ink">← Back to events</Link>
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-        <section className="reveal relative overflow-hidden rounded-[2.5rem] bg-ink px-8 py-14 text-white shadow-soft sm:px-14 sm:py-20">
+        <section
+          className="reveal relative overflow-hidden rounded-[2.5rem] bg-ink px-8 py-14 text-white shadow-soft sm:px-14 sm:py-20"
+          style={event.imageUrl ? { backgroundImage: `url("${event.imageUrl}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}
+        >
+          {event.imageUrl && <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/35"></div>}
           <div className="float-slow absolute -right-20 -top-20 h-72 w-72 rounded-full bg-violet/40 blur-3xl"></div>
           <div className="relative">
             <p className="eyebrow mb-5 text-orange-300">{event.category}</p>

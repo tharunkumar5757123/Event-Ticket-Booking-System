@@ -11,7 +11,7 @@
 | Suite | Command | Result |
 | --- | --- | --- |
 | Backend API | `cd backend && npm test` | Passed: 7/7 tests |
-| Frontend UI | `cd frontend && npm test` | Passed: 1/1 test |
+| Frontend UI | `cd frontend && npm test` | Passed: 2/2 tests |
 | Frontend build | `cd frontend && npm run build` | Passed |
 
 ## Backend coverage
@@ -30,6 +30,7 @@
 ## Frontend coverage
 
 - Event discovery page renders successfully after the premium UI redesign
+- Event imagery renders from event data
 - Event detail and toast UI components compile in the production build
 
 The frontend test suite and production build completed successfully. Backend tests use MongoDB Memory Replica Set to exercise transaction behavior without requiring a persistent database.

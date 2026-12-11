@@ -7,6 +7,7 @@ A full-stack event discovery and ticket booking application built with React, Ex
 - Register and log in with bcrypt-hashed passwords and JWTs
 - Role-based admin access
 - Public upcoming-event listing and search by name, venue, category, date, and price
+- Rich event imagery with automatic gradient fallbacks
 - Dedicated event detail pages with ticket quantity and booking controls
 - Reusable toast notifications for success and error feedback
 - Atomic ticket booking with overbooking prevention

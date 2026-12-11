@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../services/api.js';
 import { useToast } from '../context/ToastContext.jsx';
 
-const empty = { eventCode: '', name: '', venue: '', category: 'concert', date: '', price: '', availableSeats: '' };
+const empty = { eventCode: '', name: '', venue: '', imageUrl: '', category: 'concert', date: '', price: '', availableSeats: '' };
 
 export default function AdminPage() {
   const [form, setForm] = useState(empty);
@@ -37,6 +37,7 @@ export default function AdminPage() {
       eventCode: event.eventCode,
       name: event.name,
       venue: event.venue,
+      imageUrl: event.imageUrl || '',
       category: event.category,
       date: new Date(event.date).toISOString().slice(0, 16),
       price: event.price,
@@ -75,13 +76,14 @@ export default function AdminPage() {
           ['eventCode', 'Event code'],
           ['name', 'Event name'],
           ['venue', 'Venue'],
+          ['imageUrl', 'Image URL'],
           ['date', 'Date and time'],
           ['price', 'Ticket price'],
           ['availableSeats', 'Available seats']
         ].map(([key, label]) => (
           <div key={key}>
             <label className="label" htmlFor={key}>{label}</label>
-            <input id={key} type={key === 'date' ? 'datetime-local' : ['price', 'availableSeats'].includes(key) ? 'number' : 'text'} required value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
+            <input id={key} type={key === 'date' ? 'datetime-local' : ['price', 'availableSeats'].includes(key) ? 'number' : key === 'imageUrl' ? 'url' : 'text'} required={key !== 'imageUrl'} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
           </div>
         ))}
         <div>

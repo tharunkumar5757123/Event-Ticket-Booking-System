@@ -31,6 +31,7 @@ function eventData(overrides = {}) {
     eventCode: 'EVT-001',
     name: 'Future Concert',
     venue: 'Grand Hall',
+    imageUrl: 'https://example.com/event.jpg',
     category: 'concert',
     date: new Date(Date.now() + 86400000).toISOString(),
     price: 50,
@@ -67,6 +68,7 @@ describe('Event management', () => {
       .send(eventData({ name: 'Another Event' }));
 
     expect(first.status).toBe(201);
+    expect(first.body.imageUrl).toBe('https://example.com/event.jpg');
     expect(duplicate.status).toBe(409);
   });
 

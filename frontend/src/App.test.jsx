@@ -4,6 +4,7 @@ import { vi } from 'vitest';
 import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
+import BookingsPage from './pages/BookingsPage.jsx';
 import api from './services/api.js';
 
 vi.mock('./services/api.js', () => ({
@@ -14,7 +15,18 @@ vi.mock('./services/api.js', () => ({
 }));
 
 test('renders the event discovery page', async () => {
-  api.get.mockResolvedValue({ data: [] });
+  api.get.mockResolvedValue({
+    data: [{
+      _id: 'event-1',
+      name: 'Test Concert',
+      venue: 'Test Venue',
+      category: 'concert',
+      date: new Date(Date.now() + 86400000).toISOString(),
+      price: 25,
+      availableSeats: 10,
+      imageUrl: 'https://example.com/concert.jpg'
+    }]
+  });
   render(
     <MemoryRouter>
       <AuthProvider>
@@ -25,5 +37,17 @@ test('renders the event discovery page', async () => {
     </MemoryRouter>
   );
   expect(await screen.findByRole('heading', { name: /make plans worth remembering/i })).toBeInTheDocument();
+  expect(await screen.findByRole('img', { name: 'Test Concert' })).toBeInTheDocument();
+});
+
+test('renders My Bookings without a runtime error', async () => {
+  api.get.mockResolvedValue({ data: [] });
+  render(
+    <ToastProvider>
+      <BookingsPage />
+    </ToastProvider>
+  );
+  expect(await screen.findByRole('heading', { name: 'My bookings' })).toBeInTheDocument();
+  expect(await screen.findByText('No bookings yet.')).toBeInTheDocument();
 });
 
