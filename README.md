@@ -6,7 +6,7 @@ A full-stack event discovery and ticket booking application built with React, Ex
 
 - Register and log in with bcrypt-hashed passwords and JWTs
 - Role-based admin access
-- Upcoming-event listing and search by name, venue, category, date, and price
+- Public upcoming-event listing and search by name, venue, category, date, and price
 - Dedicated event detail pages with ticket quantity and booking controls
 - Reusable toast notifications for success and error feedback
 - Atomic ticket booking with overbooking prevention
@@ -68,6 +68,15 @@ npm run seed:admin -- "Admin Name" admin@example.com "strong-password"
 ```
 
 The script creates the admin or promotes an existing account with that email.
+
+### Add demo events
+
+```bash
+cd backend
+npm run seed:events
+```
+
+The script safely adds four upcoming demo events to the configured database.
 
 ## API
 

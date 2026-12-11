@@ -19,6 +19,7 @@
 - User registration and JWT issuance
 - Duplicate email rejection
 - Event detail retrieval by ID
+- Public event browsing without authentication
 - Admin-only event creation
 - Unique event-code rejection
 - Atomic booking and ticket-price calculation
@@ -32,4 +33,6 @@
 - Event detail and toast UI components compile in the production build
 
 The frontend test suite and production build completed successfully. Backend tests use MongoDB Memory Replica Set to exercise transaction behavior without requiring a persistent database.
+
+The configured MongoDB Atlas database was seeded with four upcoming demo events and verified through the public `/api/events/search` endpoint.
 

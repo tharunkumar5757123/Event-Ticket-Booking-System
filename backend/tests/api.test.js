@@ -85,9 +85,7 @@ describe('Event management', () => {
       .post('/api/events')
       .set('Authorization', `Bearer ${token}`)
       .send(eventData());
-    const response = await request(app)
-      .get(`/api/events/${created.body._id}`)
-      .set('Authorization', `Bearer ${token}`);
+    const response = await request(app).get(`/api/events/${created.body._id}`);
     expect(response.status).toBe(200);
     expect(response.body.name).toBe('Future Concert');
   });
