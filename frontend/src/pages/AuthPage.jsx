@@ -24,8 +24,12 @@ export default function AuthPage() {
       showToast(mode === 'login' ? 'Welcome back!' : 'Your account is ready!');
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.error || 'Unable to authenticate');
-      showToast(err.response?.data?.error || 'Unable to authenticate', 'error');
+      const message = err.response?.data?.error
+        || (err.code === 'ERR_NETWORK'
+          ? 'Cannot reach the API server. Make sure the backend is running.'
+          : 'Unable to authenticate');
+      setError(message);
+      showToast(message, 'error');
     } finally {
       setBusy(false);
     }
