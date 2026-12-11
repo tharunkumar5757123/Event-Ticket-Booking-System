@@ -36,7 +36,7 @@ test('renders the event discovery page', async () => {
       </AuthProvider>
     </MemoryRouter>
   );
-  expect(await screen.findByRole('heading', { name: /make plans worth remembering/i })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: /find your next great story/i })).toBeInTheDocument();
   expect(await screen.findByRole('img', { name: 'Test Concert' })).toBeInTheDocument();
 });
 
