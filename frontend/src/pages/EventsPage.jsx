@@ -346,11 +346,78 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <footer className="border-t border-stone-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-black text-ink">GATHER<span className="text-coral">.</span></p>
-          <p>Live experiences, beautifully booked.</p>
-          <p>© 2026 Gather</p>
+      <footer className="bg-[#111827] text-white">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:py-16">
+          <div className="grid gap-12 border-b border-white/10 pb-12 lg:grid-cols-[1.25fr_.75fr]">
+            <div>
+              <p className="text-2xl font-black tracking-tight">GATHER<span className="text-coral">.</span></p>
+              <h2 className="mt-5 max-w-xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+                Never miss an experience worth remembering.
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-stone-400">
+                Weekly event highlights, new releases and members-only offers — delivered with no clutter.
+              </p>
+              <form
+                className="mt-7 flex max-w-lg flex-col gap-3 sm:flex-row"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  showToast('You are on the list!');
+                  e.currentTarget.reset();
+                }}
+              >
+                <input
+                  aria-label="Email for newsletter"
+                  type="email"
+                  required
+                  placeholder="Your email address"
+                  className="border-white/10 bg-white/10 text-white placeholder:text-stone-400 focus:border-coral focus:ring-coral/20"
+                />
+                <button className="shrink-0 rounded-2xl bg-coral px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-orange-600">
+                  Join the list
+                </button>
+              </form>
+            </div>
+
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+              <div>
+                <h3 className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-300">Explore</h3>
+                <div className="mt-5 flex flex-col gap-3 text-sm text-stone-300">
+                  <a href="#events" className="transition hover:text-white">Upcoming events</a>
+                  <button onClick={() => selectCategory('concert')} className="text-left transition hover:text-white">Concerts</button>
+                  <button onClick={() => selectCategory('conference')} className="text-left transition hover:text-white">Conferences</button>
+                  <button onClick={() => selectCategory('sports')} className="text-left transition hover:text-white">Sports</button>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-300">Gather</h3>
+                <div className="mt-5 flex flex-col gap-3 text-sm text-stone-300">
+                  <a href="#events" className="transition hover:text-white">About us</a>
+                  <a href="#events" className="transition hover:text-white">How it works</a>
+                  <a href="#events" className="transition hover:text-white">For organizers</a>
+                  <a href="#events" className="transition hover:text-white">Careers</a>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-300">Support</h3>
+                <div className="mt-5 flex flex-col gap-3 text-sm text-stone-300">
+                  <a href="mailto:support@gather.local" className="transition hover:text-white">Help center</a>
+                  <a href="mailto:support@gather.local" className="transition hover:text-white">Contact us</a>
+                  <a href="#events" className="transition hover:text-white">Refund policy</a>
+                  <a href="#events" className="transition hover:text-white">Accessibility</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-6 pt-8 text-sm text-stone-400 sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 Gather. Live experiences, beautifully booked.</p>
+            <div className="flex flex-wrap items-center gap-5">
+              <a href="#events" className="transition hover:text-white">Privacy</a>
+              <a href="#events" className="transition hover:text-white">Terms</a>
+              <a href="#events" className="transition hover:text-white">Cookies</a>
+              <a href="mailto:support@gather.local" className="font-bold text-white transition hover:text-coral">support@gather.local</a>
+            </div>
+          </div>
         </div>
       </footer>
     </main>
