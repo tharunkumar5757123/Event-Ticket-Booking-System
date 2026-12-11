@@ -21,6 +21,6 @@ test('renders the event discovery page', async () => {
       </AuthProvider>
     </MemoryRouter>
   );
-  expect(await screen.findByText('Make plans worth remembering.')).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: /make plans worth remembering/i })).toBeInTheDocument();
 });
 

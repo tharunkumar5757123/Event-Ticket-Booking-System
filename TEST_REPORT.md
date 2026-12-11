@@ -27,7 +27,7 @@
 
 ## Frontend coverage
 
-- Event discovery page renders successfully
+- Event discovery page renders successfully after the premium UI redesign
 
 The frontend test suite and production build completed successfully. Backend tests use MongoDB Memory Replica Set to exercise transaction behavior without requiring a persistent database.
 

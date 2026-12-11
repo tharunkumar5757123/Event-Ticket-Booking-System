@@ -3,23 +3,38 @@
 @tailwind utilities;
 
 @layer base {
+  * {
+    @apply border-stone-200;
+  }
   body {
     @apply bg-cream text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 15% 5%, rgba(109, 93, 252, 0.09), transparent 28rem),
+      radial-gradient(circle at 90% 15%, rgba(255, 92, 69, 0.08), transparent 24rem);
+  }
+  body::selection {
+    @apply bg-coral text-white;
   }
   input, select {
-    @apply w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-coral focus:ring-2 focus:ring-coral/20;
+    @apply w-full rounded-2xl border border-stone-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-violet focus:ring-4 focus:ring-violet/10;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center rounded-xl bg-coral px-5 py-3 font-semibold text-white transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center rounded-2xl bg-ink px-5 py-3 font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-violet hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-2xl bg-coral px-5 py-3 font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-glow;
   }
   .card {
-    @apply rounded-3xl border border-stone-200 bg-white p-6 shadow-sm;
+    @apply rounded-[2rem] border border-white/80 bg-white p-6 shadow-soft;
   }
   .label {
-    @apply mb-2 block text-sm font-semibold text-stone-700;
+    @apply mb-2 block text-xs font-bold uppercase tracking-wider text-stone-500;
+  }
+  .eyebrow {
+    @apply text-xs font-extrabold uppercase tracking-[0.22em] text-coral;
   }
 }
 

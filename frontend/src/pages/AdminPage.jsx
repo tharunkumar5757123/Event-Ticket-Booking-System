@@ -57,7 +57,8 @@ export default function AdminPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="mb-8 text-4xl font-black">Event administration</h1>
+      <p className="eyebrow mb-3">Admin workspace</p>
+      <h1 className="mb-8 text-5xl font-black tracking-tight">Event administration</h1>
       {message && <p role="status" className="mb-5 rounded-xl bg-white p-4">{message}</p>}
       <form onSubmit={submit} className="card mb-10 grid gap-4 md:grid-cols-2">
         {[
@@ -79,7 +80,7 @@ export default function AdminPage() {
             {['concert', 'conference', 'sports', 'theatre'].map((item) => <option key={item}>{item}</option>)}
           </select>
         </div>
-        <button className="btn md:col-span-2">{editing ? 'Update event' : 'Create event'}</button>
+        <button className="btn-accent md:col-span-2">{editing ? 'Update event' : 'Create event'}</button>
       </form>
       <div className="grid gap-4 md:grid-cols-2">
         {events.map((event) => (

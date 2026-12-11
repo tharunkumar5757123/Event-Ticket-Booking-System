@@ -28,8 +28,9 @@ export default function AuthPage() {
 
   return (
     <main className="mx-auto max-w-md px-5 py-16">
-      <div className="card">
-        <h1 className="mb-2 text-3xl font-black">{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
+      <div className="card border-stone-100">
+        <p className="eyebrow mb-3">Your next experience</p>
+        <h1 className="mb-2 text-4xl font-black tracking-tight">{mode === 'login' ? 'Welcome back.' : 'Join Gather.'}</h1>
         <p className="mb-8 text-stone-500">{mode === 'login' ? 'Sign in to book your next experience.' : 'Join Gather and discover something unforgettable.'}</p>
         <div className="mb-6 grid grid-cols-2 rounded-xl bg-stone-100 p-1">
           {['login', 'register'].map((item) => (
@@ -45,7 +46,7 @@ export default function AuthPage() {
           <div><label className="label" htmlFor="email">Email</label><input id="email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
           <div><label className="label" htmlFor="password">Password</label><input id="password" type="password" required minLength="6" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></div>
           {error && <p role="alert" className="text-sm font-semibold text-red-600">{error}</p>}
-          <button className="btn w-full" disabled={busy}>{busy ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Create account'}</button>
+          <button className="btn-accent w-full" disabled={busy}>{busy ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Create account'}</button>
         </form>
       </div>
     </main>
