@@ -13,12 +13,12 @@ const categoryThemes = {
 
 function EventSkeleton() {
   return (
-    <div className="card animate-pulse">
-      <div className="h-40 rounded-3xl bg-stone-100"></div>
+    <div className="card">
+      <div className="shimmer h-40 rounded-3xl bg-stone-100"></div>
       <div className="mt-5 h-4 w-20 rounded-full bg-stone-100"></div>
       <div className="mt-4 h-7 w-3/4 rounded-lg bg-stone-100"></div>
       <div className="mt-3 h-4 w-1/2 rounded-lg bg-stone-100"></div>
-      <div className="mt-8 h-12 rounded-2xl bg-stone-100"></div>
+      <div className="shimmer mt-8 h-12 rounded-2xl bg-stone-100"></div>
     </div>
   );
 }
@@ -58,16 +58,16 @@ export default function EventsPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-5 py-8 sm:py-12">
-      <section className="relative mb-12 overflow-hidden rounded-[2.5rem] bg-ink px-8 py-14 text-white shadow-soft sm:px-14 sm:py-20">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-violet/40 blur-3xl"></div>
-        <div className="absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-coral/20 blur-3xl"></div>
+      <section className="reveal relative mb-12 overflow-hidden rounded-[2.5rem] bg-ink px-8 py-14 text-white shadow-soft sm:px-14 sm:py-20">
+        <div className="float-slow absolute -right-24 -top-24 h-80 w-80 rounded-full bg-violet/40 blur-3xl"></div>
+        <div className="float-slow absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-coral/20 blur-3xl" style={{ animationDelay: '-3s' }}></div>
         <div className="relative max-w-3xl">
-          <p className="eyebrow mb-5 text-orange-300">Live experiences await</p>
-          <h1 className="text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl">Make plans worth <span className="text-coral">remembering.</span></h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-300">Discover remarkable concerts, conferences, sports and theatre — then secure your place in one tap.</p>
+          <p className="reveal reveal-delay-1 eyebrow mb-5 text-orange-300">Live experiences await</p>
+          <h1 className="reveal reveal-delay-2 text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl">Make plans worth <span className="text-coral">remembering.</span></h1>
+          <p className="reveal reveal-delay-3 mt-6 max-w-xl text-lg leading-relaxed text-stone-300">Discover remarkable concerts, conferences, sports and theatre — then secure your place in one tap.</p>
         </div>
       </section>
-      <div className="mb-12 rounded-[2rem] border border-white bg-white/80 p-4 shadow-soft backdrop-blur-sm">
+      <div className="reveal reveal-delay-2 glass mb-12 rounded-[2rem] p-4 shadow-soft">
         <div className="mb-3 flex items-center justify-between px-2">
           <div>
             <p className="eyebrow">Find your moment</p>
@@ -96,9 +96,9 @@ export default function EventsPage() {
             const theme = categoryThemes[event.category] || categoryThemes.concert;
             const date = new Date(event.date);
             return (
-            <article className="card group flex flex-col overflow-hidden p-0 transition duration-300 hover:-translate-y-2 hover:shadow-soft" key={event._id}>
-              <div className={`relative h-44 overflow-hidden bg-gradient-to-br ${theme.from} ${theme.to}`}>
-                <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full border-[30px] border-white/10"></div>
+            <article className="reveal card group flex flex-col overflow-hidden p-0 hover:-translate-y-2 hover:shadow-soft" style={{ animationDelay: `${index * 90}ms` }} key={event._id}>
+              <div className={`gradient-flow relative h-44 overflow-hidden bg-gradient-to-br ${theme.from} ${theme.to}`}>
+                <div className="float-slow absolute -right-10 -top-10 h-40 w-40 rounded-full border-[30px] border-white/10"></div>
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
                   <span className="text-5xl font-black opacity-90">{theme.icon}</span>
                   <span className="rounded-full bg-black/20 px-3 py-1 text-xs font-bold uppercase backdrop-blur-md">{theme.label}</span>

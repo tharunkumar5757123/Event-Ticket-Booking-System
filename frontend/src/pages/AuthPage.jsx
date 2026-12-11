@@ -35,10 +35,10 @@ export default function AuthPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-8 sm:py-12">
-      <div className="grid overflow-hidden rounded-[2.5rem] border border-white bg-white shadow-soft lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="reveal grid overflow-hidden rounded-[2.5rem] border border-white bg-white shadow-soft lg:grid-cols-[1.05fr_0.95fr]">
         <section className="relative hidden overflow-hidden bg-ink p-14 text-white lg:flex lg:flex-col lg:justify-between">
-          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-violet/40 blur-3xl"></div>
-          <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-coral/25 blur-3xl"></div>
+          <div className="float-slow absolute -right-28 -top-28 h-96 w-96 rounded-full bg-violet/40 blur-3xl"></div>
+          <div className="float-slow absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-coral/25 blur-3xl" style={{ animationDelay: '-3s' }}></div>
           <div className="relative">
             <p className="eyebrow text-orange-300">Gather membership</p>
             <h2 className="mt-5 text-5xl font-black leading-[1.05] tracking-tight">Your next great story starts here.</h2>

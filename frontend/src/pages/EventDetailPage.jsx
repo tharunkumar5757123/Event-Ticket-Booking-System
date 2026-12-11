@@ -46,8 +46,8 @@ export default function EventDetailPage() {
     <main className="mx-auto max-w-6xl px-5 py-12">
       <Link to="/" className="mb-6 inline-block font-semibold text-stone-500 hover:text-ink">← Back to events</Link>
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-        <section className="relative overflow-hidden rounded-[2.5rem] bg-ink px-8 py-14 text-white shadow-soft sm:px-14 sm:py-20">
-          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-violet/40 blur-3xl"></div>
+        <section className="reveal relative overflow-hidden rounded-[2.5rem] bg-ink px-8 py-14 text-white shadow-soft sm:px-14 sm:py-20">
+          <div className="float-slow absolute -right-20 -top-20 h-72 w-72 rounded-full bg-violet/40 blur-3xl"></div>
           <div className="relative">
             <p className="eyebrow mb-5 text-orange-300">{event.category}</p>
             <h1 className="text-5xl font-black leading-tight tracking-tight sm:text-7xl">{event.name}</h1>
@@ -58,7 +58,7 @@ export default function EventDetailPage() {
             </div>
           </div>
         </section>
-        <aside className="card h-fit lg:sticky lg:top-28">
+        <aside className="reveal reveal-delay-2 card h-fit lg:sticky lg:top-28">
           <p className="eyebrow mb-3">Ticket details</p>
           <p className="text-4xl font-black">${event.price}<span className="text-base font-normal text-stone-500"> / ticket</span></p>
           <div className="mt-6 space-y-3 border-y border-stone-100 py-5 text-sm">

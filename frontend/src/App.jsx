@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AuthPage from './pages/AuthPage.jsx';
@@ -8,10 +8,11 @@ import AdminPage from './pages/AdminPage.jsx';
 import EventDetailPage from './pages/EventDetailPage.jsx';
 
 export default function App() {
+  const location = useLocation();
   return (
     <>
       <Navbar />
-      <Routes>
+      <Routes location={location} key={location.pathname}>
         <Route path="/" element={<EventsPage />} />
         <Route path="/events/:id" element={<EventDetailPage />} />
         <Route path="/auth" element={<AuthPage />} />

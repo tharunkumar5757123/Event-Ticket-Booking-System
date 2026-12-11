@@ -25,7 +25,7 @@ export function ToastProvider({ children }) {
           <div
             key={toast.id}
             role="status"
-            className={`rounded-2xl border px-5 py-4 font-semibold shadow-soft ${
+            className={`toast-enter rounded-2xl border px-5 py-4 font-semibold shadow-soft ${
               toast.type === 'error'
                 ? 'border-red-200 bg-red-50 text-red-700'
                 : 'border-emerald-200 bg-white text-emerald-700'
