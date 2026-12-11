@@ -96,16 +96,28 @@ export default function EventsPage() {
   return (
     <main className="min-h-screen bg-[#f7f7f5]">
       <section className="mx-auto max-w-7xl px-5 pb-10 pt-6 sm:pt-10">
-        <div className="reveal relative overflow-hidden rounded-[2.25rem] bg-[#111827] shadow-[0_30px_80px_rgba(17,24,39,.18)]">
-          <div className="grid min-h-[520px] lg:grid-cols-[1.08fr_.92fr]">
-            <div className="relative z-10 flex flex-col justify-center px-7 py-14 sm:px-12 lg:px-16">
+        <div className="reveal relative rounded-[2.25rem] bg-[#111827] shadow-[0_30px_80px_rgba(17,24,39,.18)]">
+          <div className="grid min-h-[520px] overflow-hidden rounded-[2.25rem] lg:grid-cols-[1.08fr_.92fr]">
+            <div className="relative z-10 flex flex-col justify-center px-7 py-10 sm:px-12 sm:py-12 lg:px-16 lg:py-14">
               <div className="mb-6 flex items-center gap-3">
                 <span className="h-px w-10 bg-coral"></span>
                 <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-orange-300">Curated live experiences</span>
               </div>
-              <h1 className="max-w-2xl text-5xl font-black leading-[.96] tracking-[-0.045em] text-white sm:text-6xl lg:text-7xl">
+              <h1 className="max-w-2xl text-4xl font-black leading-[.96] tracking-[-0.045em] text-white sm:text-5xl lg:text-7xl">
                 Find your next <span className="text-coral">great story.</span>
               </h1>
+              <div className="mt-5 flex gap-2 rounded-xl border border-white/15 bg-white/10 p-2 backdrop-blur lg:hidden">
+                <input
+                  aria-label="Search events"
+                  placeholder="Search events..."
+                  value={filters.name}
+                  onChange={(e) => setFilters({ ...filters, name: e.target.value })}
+                  className="border-0 bg-transparent text-white placeholder:text-stone-300"
+                />
+                <button className="shrink-0 rounded-lg bg-coral px-4 text-sm font-bold text-white" onClick={() => load()}>
+                  Search
+                </button>
+              </div>
               <p className="mt-6 max-w-xl text-base leading-7 text-stone-300 sm:text-lg">
                 Discover unforgettable concerts, conferences, sports and theatre — all in one beautifully simple place.
               </p>
@@ -134,7 +146,7 @@ export default function EventsPage() {
             </div>
           </div>
 
-          <div className="relative z-20 mx-5 -mb-8 translate-y-8 rounded-2xl border border-white/70 bg-white p-4 shadow-[0_20px_60px_rgba(17,24,39,.16)] sm:mx-8 lg:mx-12">
+          <div className="relative z-20 mx-5 -mb-8 hidden translate-y-8 rounded-2xl border border-white/70 bg-white p-4 shadow-[0_20px_60px_rgba(17,24,39,.16)] sm:mx-8 lg:block lg:mx-12">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]">
               <input aria-label="Search events" placeholder="Search event or venue" value={filters.name} onChange={(e) => setFilters({ ...filters, name: e.target.value })} />
               <select aria-label="Category" value={filters.category} onChange={(e) => setFilters({ ...filters, category: e.target.value })}>
