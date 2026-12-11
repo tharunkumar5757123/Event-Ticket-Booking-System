@@ -78,6 +78,19 @@ describe('Event management', () => {
       .send(eventData());
     expect(response.status).toBe(403);
   });
+
+  test('returns event details by id', async () => {
+    const { token } = await createAdmin();
+    const created = await request(app)
+      .post('/api/events')
+      .set('Authorization', `Bearer ${token}`)
+      .send(eventData());
+    const response = await request(app)
+      .get(`/api/events/${created.body._id}`)
+      .set('Authorization', `Bearer ${token}`);
+    expect(response.status).toBe(200);
+    expect(response.body.name).toBe('Future Concert');
+  });
 });
 
 describe('Booking and cancellation', () => {

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useToast } from '../context/ToastContext.jsx';
 
 export default function AuthPage() {
   const [mode, setMode] = useState('login');
@@ -10,6 +11,7 @@ export default function AuthPage() {
   const [busy, setBusy] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
+  const { showToast } = useToast();
 
   async function submit(event) {
     event.preventDefault();
@@ -18,9 +20,11 @@ export default function AuthPage() {
     try {
       const response = await api.post(`/auth/${mode}`, form);
       login(response.data);
+      showToast(mode === 'login' ? 'Welcome back!' : 'Your account is ready!');
       navigate('/');
     } catch (err) {
       setError(err.response?.data?.error || 'Unable to authenticate');
+      showToast(err.response?.data?.error || 'Unable to authenticate', 'error');
     } finally {
       setBusy(false);
     }

@@ -14,6 +14,15 @@ export async function list(req, res, next) {
   } catch (error) {
     next(error);
   }
+
+}
+
+export async function get(req, res, next) {
+  try {
+    res.json(await eventService.getEvent(req.params.id));
+  } catch (error) {
+    next(error);
+  }
 }
 
 export async function search(req, res, next) {

@@ -10,7 +10,7 @@
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Backend API | `cd backend && npm test` | Passed: 6/6 tests |
+| Backend API | `cd backend && npm test` | Passed: 7/7 tests |
 | Frontend UI | `cd frontend && npm test` | Passed: 1/1 test |
 | Frontend build | `cd frontend && npm run build` | Passed |
 
@@ -18,6 +18,7 @@
 
 - User registration and JWT issuance
 - Duplicate email rejection
+- Event detail retrieval by ID
 - Admin-only event creation
 - Unique event-code rejection
 - Atomic booking and ticket-price calculation
@@ -28,6 +29,7 @@
 ## Frontend coverage
 
 - Event discovery page renders successfully after the premium UI redesign
+- Event detail and toast UI components compile in the production build
 
 The frontend test suite and production build completed successfully. Backend tests use MongoDB Memory Replica Set to exercise transaction behavior without requiring a persistent database.
 

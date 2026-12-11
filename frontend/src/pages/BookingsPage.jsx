@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import api from '../services/api.js';
+import { useToast } from '../context/ToastContext.jsx';
 
 export default function BookingsPage() {
   const [bookings, setBookings] = useState([]);
-  const [message, setMessage] = useState('');
+  const { showToast } = useToast();
 
   async function load() {
     const response = await api.get('/bookings/me');
@@ -14,10 +15,10 @@ export default function BookingsPage() {
   async function cancel(id) {
     try {
       await api.post(`/bookings/${id}/cancel`);
-      setMessage('Booking cancelled');
+      showToast('Booking cancelled');
       load();
     } catch (error) {
-      setMessage(error.response?.data?.error || 'Cancellation failed');
+      showToast(error.response?.data?.error || 'Cancellation failed', 'error');
     }
   }
 

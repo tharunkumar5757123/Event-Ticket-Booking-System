@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../services/api.js';
+import { useToast } from '../context/ToastContext.jsx';
 
 const empty = { eventCode: '', name: '', venue: '', category: 'concert', date: '', price: '', availableSeats: '' };
 
@@ -7,7 +8,7 @@ export default function AdminPage() {
   const [form, setForm] = useState(empty);
   const [events, setEvents] = useState([]);
   const [editing, setEditing] = useState(null);
-  const [message, setMessage] = useState('');
+  const { showToast } = useToast();
 
   async function load() {
     const response = await api.get('/events');
@@ -21,12 +22,12 @@ export default function AdminPage() {
       const payload = { ...form, price: Number(form.price), availableSeats: Number(form.availableSeats) };
       if (editing) await api.put(`/events/${editing}`, payload);
       else await api.post('/events', payload);
-      setMessage(editing ? 'Event updated' : 'Event created');
+      showToast(editing ? 'Event updated' : 'Event created');
       setEditing(null);
       setForm(empty);
       load();
     } catch (error) {
-      setMessage(error.response?.data?.error || 'Unable to save event');
+      showToast(error.response?.data?.error || 'Unable to save event', 'error');
     }
   }
 
@@ -44,22 +45,31 @@ export default function AdminPage() {
   }
 
   async function remove(id) {
-    await api.delete(`/events/${id}`);
-    load();
+    try {
+      await api.delete(`/events/${id}`);
+      showToast('Event deleted');
+      load();
+    } catch (error) {
+      showToast(error.response?.data?.error || 'Unable to delete event', 'error');
+    }
   }
 
   async function addSeats(id) {
     const seats = prompt('How many seats to add?');
     if (!seats) return;
-    await api.post(`/events/${id}/add-seats`, { seats: Number(seats) });
-    load();
+    try {
+      await api.post(`/events/${id}/add-seats`, { seats: Number(seats) });
+      showToast('Seats added');
+      load();
+    } catch (error) {
+      showToast(error.response?.data?.error || 'Unable to add seats', 'error');
+    }
   }
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-12">
       <p className="eyebrow mb-3">Admin workspace</p>
       <h1 className="mb-8 text-5xl font-black tracking-tight">Event administration</h1>
-      {message && <p role="status" className="mb-5 rounded-xl bg-white p-4">{message}</p>}
       <form onSubmit={submit} className="card mb-10 grid gap-4 md:grid-cols-2">
         {[
           ['eventCode', 'Event code'],

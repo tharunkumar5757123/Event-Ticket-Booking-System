@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import api from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useToast } from '../context/ToastContext.jsx';
+import { Link } from 'react-router-dom';
 
 export default function EventsPage() {
   const [events, setEvents] = useState([]);
   const [filters, setFilters] = useState({ name: '', category: '' });
   const [tickets, setTickets] = useState({});
-  const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const { auth } = useAuth();
+  const { showToast } = useToast();
 
   async function load() {
     setLoading(true);
@@ -16,7 +18,7 @@ export default function EventsPage() {
       const response = await api.get('/events/search', { params: filters });
       setEvents(response.data);
     } catch {
-      setMessage('Unable to load events');
+      showToast('Unable to load events', 'error');
     } finally {
       setLoading(false);
     }
@@ -25,13 +27,13 @@ export default function EventsPage() {
   useEffect(() => { load(); }, []);
 
   async function book(event) {
-    if (!auth) return setMessage('Please log in to book tickets');
+    if (!auth) return showToast('Please log in to book tickets', 'error');
     try {
       await api.post(`/events/${event._id}/book`, { tickets: Number(tickets[event._id] || 1) });
-      setMessage('Tickets booked successfully!');
+      showToast('Tickets booked successfully!');
       load();
     } catch (error) {
-      setMessage(error.response?.data?.error || 'Booking failed');
+      showToast(error.response?.data?.error || 'Booking failed', 'error');
     }
   }
 
@@ -54,7 +56,6 @@ export default function EventsPage() {
         </select>
         <button className="btn-accent" onClick={load}>Explore</button>
       </div>
-      {message && <p role="status" className="mb-6 rounded-xl bg-white p-4 font-semibold">{message}</p>}
       {loading ? <p>Loading events...</p> : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {events.map((event) => (
@@ -63,7 +64,7 @@ export default function EventsPage() {
                 <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold uppercase text-orange-700">{event.category}</span>
                 <span className="font-black">${event.price}</span>
               </div>
-              <h2 className="text-2xl font-black tracking-tight">{event.name}</h2>
+              <Link to={`/events/${event._id}`} className="text-2xl font-black tracking-tight hover:text-violet">{event.name}</Link>
               <p className="mt-2 text-stone-500">{event.venue}</p>
               <p className="mt-1 text-sm text-stone-500">{new Date(event.date).toLocaleString()}</p>
               <p className="mt-5 font-semibold">{event.availableSeats} seats available</p>

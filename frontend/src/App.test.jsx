@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { ToastProvider } from './context/ToastContext.jsx';
 import api from './services/api.js';
 
 vi.mock('./services/api.js', () => ({
@@ -17,7 +18,9 @@ test('renders the event discovery page', async () => {
   render(
     <MemoryRouter>
       <AuthProvider>
-        <App />
+        <ToastProvider>
+          <App />
+        </ToastProvider>
       </AuthProvider>
     </MemoryRouter>
   );

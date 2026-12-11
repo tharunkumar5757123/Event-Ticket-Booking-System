@@ -13,6 +13,12 @@ export async function listEvents() {
   return Event.find({ date: { $gte: new Date() } }).sort({ date: 1 });
 }
 
+export async function getEvent(id) {
+  const event = await Event.findById(id);
+  if (!event) throw new AppError('Event not found', 404);
+  return event;
+}
+
 export async function searchEvents(query) {
   const filter = { date: { $gte: new Date() } };
   if (query.name) filter.name = { $regex: query.name, $options: 'i' };

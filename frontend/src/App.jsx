@@ -5,6 +5,7 @@ import AuthPage from './pages/AuthPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import BookingsPage from './pages/BookingsPage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
+import EventDetailPage from './pages/EventDetailPage.jsx';
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<EventsPage />} />
+        <Route path="/events/:id" element={<EventDetailPage />} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/bookings" element={<ProtectedRoute><BookingsPage /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute admin><AdminPage /></ProtectedRoute>} />
