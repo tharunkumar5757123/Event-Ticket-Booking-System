@@ -37,7 +37,7 @@ test('renders the event discovery page', async () => {
     </MemoryRouter>
   );
   expect(await screen.findByRole('heading', { name: /find your next great story/i })).toBeInTheDocument();
-  expect(await screen.findByRole('img', { name: 'Test Concert' })).toBeInTheDocument();
+  expect(await screen.findAllByRole('img', { name: 'Test Concert' })).not.toHaveLength(0);
 });
 
 test('renders My Bookings without a runtime error', async () => {

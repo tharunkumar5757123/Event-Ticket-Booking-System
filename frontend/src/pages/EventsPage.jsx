@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import { Link } from 'react-router-dom';
 import EventCard from '../components/EventCard.jsx';
 
 const categories = [
@@ -53,6 +54,8 @@ export default function EventsPage() {
   const [loading, setLoading] = useState(true);
   const { auth } = useAuth();
   const { showToast } = useToast();
+  const featuredEvent = events[0];
+  const remainingEvents = events.slice(1);
 
   async function load(nextFilters = filters) {
     setLoading(true);
@@ -210,8 +213,69 @@ export default function EventsPage() {
           </div>
         ) : (
           <>
+            {featuredEvent && (
+              <article className="reveal mb-8 grid overflow-hidden rounded-[2rem] border border-stone-200 bg-white shadow-[0_18px_60px_rgba(17,24,39,.08)] lg:grid-cols-[1.15fr_.85fr]">
+                <Link to={`/events/${featuredEvent._id}`} className="relative min-h-[360px] overflow-hidden">
+                  {featuredEvent.imageUrl && (
+                    <img
+                      src={featuredEvent.imageUrl}
+                      alt={featuredEvent.name}
+                      className="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                  <span className="absolute left-6 top-6 rounded-full bg-coral px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-white">
+                    Featured
+                  </span>
+                  <div className="absolute bottom-6 left-6 text-white">
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-200">Don’t miss this</p>
+                    <p className="mt-2 text-2xl font-black">Live at {featuredEvent.venue}</p>
+                  </div>
+                </Link>
+                <div className="flex flex-col justify-center p-7 sm:p-10">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-coral">
+                    {new Date(featuredEvent.date).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
+                  </p>
+                  <h3 className="mt-4 text-3xl font-black leading-tight tracking-tight text-ink sm:text-4xl">
+                    {featuredEvent.name}
+                  </h3>
+                  <p className="mt-3 text-stone-500">{featuredEvent.venue}</p>
+                  <div className="mt-7 flex items-end justify-between border-y border-stone-100 py-5">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-stone-400">From</p>
+                      <p className="mt-1 text-3xl font-black text-ink">${featuredEvent.price}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs font-bold uppercase tracking-wider text-stone-400">Available</p>
+                      <p className="mt-1 font-bold text-emerald-600">{featuredEvent.availableSeats} seats</p>
+                    </div>
+                  </div>
+                  <div className="mt-7 flex gap-3">
+                    <input
+                      aria-label={`Tickets for ${featuredEvent.name}`}
+                      type="number"
+                      min="1"
+                      max={featuredEvent.availableSeats}
+                      value={tickets[featuredEvent._id] || 1}
+                      onChange={(e) => setTickets({ ...tickets, [featuredEvent._id]: e.target.value })}
+                      className="w-20 text-center"
+                    />
+                    <button
+                      className="flex-1 rounded-xl bg-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-violet disabled:opacity-40"
+                      disabled={featuredEvent.availableSeats < 1}
+                      onClick={() => book(featuredEvent)}
+                    >
+                      Book tickets
+                    </button>
+                  </div>
+                  <Link to={`/events/${featuredEvent._id}`} className="mt-5 text-center text-sm font-bold text-stone-500 transition hover:text-violet">
+                    View event details →
+                  </Link>
+                </div>
+              </article>
+            )}
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {events.map((event, index) => (
+              {remainingEvents.map((event, index) => (
                 <EventCard
                   key={event._id}
                   event={event}
