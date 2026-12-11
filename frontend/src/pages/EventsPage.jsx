@@ -12,6 +12,27 @@ const categories = [
   { value: 'theatre', label: 'Theatre', icon: '▲' }
 ];
 
+const moods = [
+  {
+    title: 'Feel the energy',
+    subtitle: 'Concerts & festivals',
+    category: 'concert',
+    image: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85'
+  },
+  {
+    title: 'Learn something new',
+    subtitle: 'Conferences & talks',
+    category: 'conference',
+    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=85'
+  },
+  {
+    title: 'Cheer from the crowd',
+    subtitle: 'Sports & live games',
+    category: 'sports',
+    image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85'
+  }
+];
+
 function EventSkeleton() {
   return (
     <div className="overflow-hidden rounded-[1.75rem] border border-stone-200 bg-white">
@@ -129,7 +150,23 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section id="events" className="mx-auto max-w-7xl px-5 pb-20 pt-20">
+      <section className="mx-auto max-w-7xl px-5 pb-8 pt-16">
+        <div className="grid grid-cols-2 gap-3 rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm sm:grid-cols-4">
+          {[
+            ['12K+', 'happy guests'],
+            ['240+', 'events hosted'],
+            ['4.9/5', 'guest rating'],
+            ['24/7', 'booking support']
+          ].map(([value, label]) => (
+            <div key={label} className="text-center">
+              <p className="text-xl font-black text-ink sm:text-2xl">{value}</p>
+              <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-stone-400 sm:text-xs">{label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="events" className="mx-auto max-w-7xl px-5 pb-20 pt-12">
         <div className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-coral">Make it memorable</p>
@@ -184,6 +221,62 @@ export default function EventsPage() {
           </>
         )}
       </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-20">
+        <div className="mb-8">
+          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-coral">Choose your mood</p>
+          <h2 className="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">What are you in the mood for?</h2>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {moods.map((mood) => (
+            <button
+              key={mood.category}
+              onClick={() => selectCategory(mood.category)}
+              className="group relative h-72 overflow-hidden rounded-[2rem] text-left shadow-sm"
+            >
+              <img src={mood.image} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+              <div className="absolute bottom-0 left-0 p-7 text-white">
+                <p className="text-xs font-bold uppercase tracking-wider text-orange-200">{mood.subtitle}</p>
+                <h3 className="mt-2 text-2xl font-black">{mood.title}</h3>
+                <span className="mt-4 inline-flex items-center text-sm font-bold">Explore <span className="ml-2 transition group-hover:translate-x-1">→</span></span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-20">
+        <div className="overflow-hidden rounded-[2.25rem] bg-[#111827] px-7 py-12 text-white sm:px-12 lg:px-16">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-orange-300">Simple by design</p>
+              <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">From discovery to door in three steps.</h2>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {[
+                ['01', 'Discover', 'Find an experience that feels right.'],
+                ['02', 'Choose', 'Select your seats and ticket count.'],
+                ['03', 'Go', 'Get instant confirmation and enjoy.']
+              ].map(([number, title, copy]) => (
+                <div key={number} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <span className="text-sm font-black text-coral">{number}</span>
+                  <h3 className="mt-3 text-lg font-black">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-stone-300">{copy}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-stone-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-black text-ink">GATHER<span className="text-coral">.</span></p>
+          <p>Live experiences, beautifully booked.</p>
+          <p>© 2026 Gather</p>
+        </div>
+      </footer>
     </main>
   );
 }

@@ -9,6 +9,7 @@ A full-stack event discovery and ticket booking application built with React, Ex
 - Public upcoming-event listing and search by name, venue, category, date, and price
 - Rich event imagery with automatic gradient fallbacks
 - Responsive Tailwind marketplace UI with a split hero, search panel, category filters, and polished event cards
+- Mobile navigation, trust metrics, mood-based discovery, three-step booking guidance, and a complete footer
 - Dedicated event detail pages with ticket quantity and booking controls
 - Reusable toast notifications for success and error feedback
 - Atomic ticket booking with overbooking prevention
