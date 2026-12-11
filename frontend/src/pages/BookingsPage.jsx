@@ -4,11 +4,18 @@ import { useToast } from '../context/ToastContext.jsx';
 
 export default function BookingsPage() {
   const [bookings, setBookings] = useState([]);
+  const [loading, setLoading] = useState(true);
   const { showToast } = useToast();
 
   async function load() {
-    const response = await api.get('/bookings/me');
-    setBookings(response.data);
+    try {
+      const response = await api.get('/bookings/me');
+      setBookings(response.data);
+    } catch (error) {
+      showToast(error.response?.data?.error || 'Unable to load bookings', 'error');
+    } finally {
+      setLoading(false);
+    }
   }
   useEffect(() => { load(); }, []);
 
@@ -26,7 +33,7 @@ export default function BookingsPage() {
     <main className="mx-auto max-w-5xl px-5 py-12">
       <p className="eyebrow mb-3">Your experiences</p>
       <h1 className="mb-8 text-5xl font-black tracking-tight">My bookings</h1>
-      {message && <p role="status" className="mb-5 rounded-xl bg-white p-4">{message}</p>}
+      {loading && <p className="mb-5 text-stone-500">Loading bookings...</p>}
       <div className="space-y-4">
         {bookings.map((booking) => (
           <article className="card flex flex-col justify-between gap-5 sm:flex-row" key={booking._id}>
@@ -40,7 +47,7 @@ export default function BookingsPage() {
             )}
           </article>
         ))}
-        {!bookings.length && <p className="text-stone-500">No bookings yet.</p>}
+        {!loading && !bookings.length && <p className="text-stone-500">No bookings yet.</p>}
       </div>
     </main>
   );
