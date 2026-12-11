@@ -1,0 +1,26 @@
+import { Link, NavLink } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
+
+export default function Navbar() {
+  const { auth, logout } = useAuth();
+  const linkClass = ({ isActive }) => isActive ? 'font-semibold text-coral' : 'text-stone-600 hover:text-ink';
+  return (
+    <nav className="border-b border-stone-200 bg-white/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <Link to="/" className="text-2xl font-black tracking-tight">GATHER<span className="text-coral">.</span></Link>
+        <div className="flex items-center gap-5 text-sm">
+          <NavLink to="/" className={linkClass}>Events</NavLink>
+          {auth && <NavLink to="/bookings" className={linkClass}>My bookings</NavLink>}
+          {auth?.role === 'admin' && <NavLink to="/admin" className={linkClass}>Admin</NavLink>}
+          {auth ? (
+            <>
+              <span className="hidden text-stone-500 sm:inline">{auth.name}</span>
+              <button className="font-semibold" onClick={logout}>Log out</button>
+            </>
+          ) : <NavLink to="/auth" className="btn py-2">Join now</NavLink>}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
