@@ -82,6 +82,13 @@ describe('Authentication', () => {
 });
 
 describe('Event management', () => {
+  test('allows public event browsing', async () => {
+    const response = await request(app).get('/api/events/search');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual([]);
+  });
+
   test('allows an admin to create an event and rejects duplicate event codes', async () => {
     const { token } = await createAdmin();
     const first = await request(app)

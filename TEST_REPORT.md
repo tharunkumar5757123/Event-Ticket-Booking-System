@@ -10,7 +10,7 @@
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Backend API | `cd backend && npm test` | Passed: 9/9 tests |
+| Backend API | `cd backend && npm test` | Passed: 10/10 tests |
 | Frontend UI | `cd frontend && npm test` | Passed: 2/2 tests |
 | Frontend build | `cd frontend && npm run build` | Passed |
 

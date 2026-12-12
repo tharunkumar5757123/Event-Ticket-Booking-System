@@ -4,10 +4,10 @@ import * as bookingController from '../controllers/bookingController.js';
 import { authenticate, authorize } from '../middleware/auth.js';
 
 const router = Router();
-router.use(authenticate);
 router.get('/', eventController.list);
 router.get('/search', eventController.search);
 router.get('/:id', eventController.get);
+router.use(authenticate);
 router.post('/', authorize('admin'), eventController.create);
 router.put('/:id', authorize('admin'), eventController.update);
 router.delete('/:id', authorize('admin'), eventController.remove);

@@ -14,7 +14,11 @@ vi.mock('./services/api.js', () => ({
   }
 }));
 
-test('renders the event discovery page', async () => {
+beforeEach(() => {
+  localStorage.clear();
+});
+
+test('opens with the event discovery homepage', async () => {
   api.get.mockResolvedValue({
     data: [{
       _id: 'event-1',
@@ -28,7 +32,39 @@ test('renders the event discovery page', async () => {
     }]
   });
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={['/']}>
+      <AuthProvider>
+        <ToastProvider>
+          <App />
+        </ToastProvider>
+      </AuthProvider>
+    </MemoryRouter>
+  );
+
+  expect(await screen.findByRole('heading', { name: /find your next great story/i })).toBeInTheDocument();
+});
+
+test('renders the event discovery page', async () => {
+  localStorage.setItem('gather_auth', JSON.stringify({
+    id: 'user-1',
+    name: 'Test User',
+    email: 'test@example.com',
+    role: 'user'
+  }));
+  api.get.mockResolvedValue({
+    data: [{
+      _id: 'event-1',
+      name: 'Test Concert',
+      venue: 'Test Venue',
+      category: 'concert',
+      date: new Date(Date.now() + 86400000).toISOString(),
+      price: 25,
+      availableSeats: 10,
+      imageUrl: 'https://example.com/concert.jpg'
+    }]
+  });
+  render(
+    <MemoryRouter initialEntries={['/discover']}>
       <AuthProvider>
         <ToastProvider>
           <App />
