@@ -20,7 +20,7 @@
 - Registration validation and password hashing
 - Duplicate email rejection
 - Event detail retrieval by ID
-- Public event browsing without authentication
+- Protected event listing, search, and detail endpoints
 - Admin-only event creation
 - Unique event-code rejection
 - Atomic booking and ticket-price calculation

@@ -13,8 +13,8 @@ export default function App() {
     <>
       <Navbar />
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<EventsPage />} />
-        <Route path="/events/:id" element={<EventDetailPage />} />
+        <Route path="/" element={<ProtectedRoute><EventsPage /></ProtectedRoute>} />
+        <Route path="/events/:id" element={<ProtectedRoute><EventDetailPage /></ProtectedRoute>} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/bookings" element={<ProtectedRoute><BookingsPage /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute admin><AdminPage /></ProtectedRoute>} />

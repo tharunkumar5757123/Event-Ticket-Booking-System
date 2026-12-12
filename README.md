@@ -6,7 +6,7 @@ A full-stack event discovery and ticket booking application built with React, Ex
 
 - Register and log in with bcrypt-hashed passwords and JWTs
 - Role-based admin access
-- Public upcoming-event listing and search by name, venue, category, date, and price
+- Authenticated upcoming-event listing and search by name, venue, category, date, and price
 - Rich event imagery with automatic gradient fallbacks
 - Responsive Tailwind marketplace UI with a split hero, search panel, category filters, and polished event cards
 - Mobile navigation, trust metrics, mood-based discovery, three-step booking guidance, and a complete footer
@@ -89,6 +89,7 @@ The script safely adds four upcoming demo events to the configured database.
 | POST | `/api/auth/login` | Public |
 | GET | `/api/events` | Authenticated |
 | GET | `/api/events/search` | Authenticated |
+| GET | `/api/events/:id` | Authenticated |
 | POST | `/api/events` | Admin |
 | PUT | `/api/events/:id` | Admin |
 | DELETE | `/api/events/:id` | Admin |
