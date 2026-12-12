@@ -45,7 +45,31 @@ describe('Authentication', () => {
     const response = await registerUser();
     expect(response.status).toBe(201);
     expect(response.body.token).toBeTruthy();
-    expect(response.body.user).toMatchObject({ email: 'test@example.com', role: 'user' });
+    expect(response.body.user).toMatchObject({
+      name: 'Test User',
+      email: 'test@example.com',
+      role: 'user'
+    });
+    expect(response.body.user.id).toBeTruthy();
+    expect(response.body.user.password).toBeUndefined();
+  });
+
+  test('rejects registration when required fields are missing', async () => {
+    const response = await request(app).post('/api/auth/register').send({
+      name: 'Test User',
+      email: 'test@example.com'
+    });
+
+    expect(response.status).toBe(400);
+    expect(response.body.error).toContain('password');
+  });
+
+  test('stores a hashed password instead of the submitted password', async () => {
+    await registerUser();
+    const user = await User.findOne({ email: 'test@example.com' }).select('+password');
+
+    expect(user.password).not.toBe('Password123');
+    expect(user.password).toMatch(/^\$2[aby]\$/);
   });
 
   test('rejects duplicate email registrations', async () => {

@@ -10,13 +10,14 @@
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Backend API | `cd backend && npm test` | Passed: 7/7 tests |
+| Backend API | `cd backend && npm test` | Passed: 9/9 tests |
 | Frontend UI | `cd frontend && npm test` | Passed: 2/2 tests |
 | Frontend build | `cd frontend && npm run build` | Passed |
 
 ## Backend coverage
 
 - User registration and JWT issuance
+- Registration validation and password hashing
 - Duplicate email rejection
 - Event detail retrieval by ID
 - Public event browsing without authentication
