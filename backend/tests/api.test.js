@@ -61,7 +61,7 @@ describe('Authentication', () => {
     });
 
     expect(response.status).toBe(400);
-    expect(response.body.error).toContain('password');
+    expect(response.body.error).toMatch(/password/i);
   });
 
   test('stores a hashed password instead of the submitted password', async () => {
@@ -74,8 +74,10 @@ describe('Authentication', () => {
 
   test('rejects duplicate email registrations', async () => {
     await registerUser();
-    const response = await registerUser();
+    const response = await registerUser({ email: 'TEST@EXAMPLE.COM' });
+
     expect(response.status).toBe(409);
+    expect(response.body.error).toBe('An account with this email already exists');
   });
 });
 

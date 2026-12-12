@@ -8,11 +8,52 @@ function createToken(user) {
   });
 }
 
-export async function register({ name, email, password }) {
-  const existing = await User.findOne({ email });
+function validateRegistrationInput(input) {
+  const { name, email, password } = input ?? {};
+
+  if (typeof name !== 'string' || !name.trim()) {
+    throw new AppError('Name is required');
+  }
+  if (typeof email !== 'string' || !email.trim()) {
+    throw new AppError('Email is required');
+  }
+  if (typeof password !== 'string' || !password) {
+    throw new AppError('Password is required');
+  }
+
+  return {
+    name: name.trim(),
+    email: email.trim().toLowerCase(),
+    password
+  };
+}
+
+function createAuthResult(user) {
+  return {
+    token: createToken(user),
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role
+    }
+  };
+}
+
+export async function register(input) {
+  const registration = validateRegistrationInput(input);
+  const existing = await User.findOne({ email: registration.email });
   if (existing) throw new AppError('An account with this email already exists', 409);
-  const user = await User.create({ name, email, password });
-  return { token: createToken(user), user: { id: user.id, name: user.name, email: user.email, role: user.role } };
+
+  try {
+    const user = await User.create(registration);
+    return createAuthResult(user);
+  } catch (error) {
+    if (error?.code === 11000) {
+      throw new AppError('An account with this email already exists', 409);
+    }
+    throw error;
+  }
 }
 
 export async function login({ email, password }) {
@@ -20,6 +61,6 @@ export async function login({ email, password }) {
   if (!user || !(await user.comparePassword(password))) {
     throw new AppError('Invalid email or password', 401);
   }
-  return { token: createToken(user), user: { id: user.id, name: user.name, email: user.email, role: user.role } };
+  return createAuthResult(user);
 }
 
