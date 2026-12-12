@@ -75,7 +75,7 @@ export default function AuthPage() {
                 onClick={() => { setMode(item); setError(''); }}
                 className={`rounded-xl py-3 font-bold transition ${mode === item ? 'bg-white text-ink shadow-sm' : 'text-stone-500 hover:text-ink'}`}
               >
-                {item === 'login' ? 'Log in' : 'Register'}    //Register AND Log in are both buttons that allow users to switch between the login and registration modes on the authentication page. The button's appearance changes based on the current mode, providing visual feedback to the user about which mode is active.
+                {item === 'login' ? 'Log in' : 'Register'}   
               </button>
             ))}
           </div>
